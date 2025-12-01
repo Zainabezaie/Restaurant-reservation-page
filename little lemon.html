@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>حجز طاولة</title>
+
+    <style>
+        body {
+            font-family: "Tajawal", sans-serif;
+            background: #faf7f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: white;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 15px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #d87c34;
+            border: none;
+            color: white;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c56e2e;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 17px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>حجز طاولة</h2>
+
+        <label>الاسم الكامل</label>
+        <input type="text" id="name" placeholder="أدخل اسمك" required>
+
+        <label>رقم الهاتف</label>
+        <input type="text" id="phone" placeholder="مثال: 0555555555" required>
+
+        <label>عدد الأشخاص</label>
+        <select id="people">
+            <option value="1">1 شخص</option>
+            <option value="2">شخصان</option>
+            <option value="3">3 أشخاص</option>
+            <option value="4">4 أشخاص</option>
+            <option value="5">5 أشخاص</option>
+            <option value="6">6 أشخاص</option>
+        </select>
+
+        <label>تاريخ الحجز</label>
+        <input type="date" id="date" required>
+
+        <label>الوقت</label>
+        <input type="time" id="time" required>
+
+        <button onclick="reserve()">إرسال الحجز</button>
+
+        <div class="message" id="msg"></div>
+    </div>
+
+    <script>
+        function reserve() {
+            const name = document.getElementById("name").value;
+            const phone = document.getElementById("phone").value;
+            const people = document.getElementById("people").value;
+            const date = document.getElementById("date").value;
+            const time = document.getElementById("time").value;
+
+            if (!name || !phone || !date || !time) {
+                document.getElementById("msg").innerHTML = "يرجى تعبئة جميع الحقول.";
+                return;
+            }
+
+            document.getElementById("msg").innerHTML =
+                `تم تسجيل الحجز بنجاح!  
+                 <br>اسم الحاجز: <b>${name}</b>  
+                 <br>عدد الأشخاص: <b>${people}</b>  
+                 <br>التاريخ: <b>${date}</b>  
+                 <br>الوقت: <b>${time}</b>`;
+        }
+    </script>
+
+</body>
+</html>
